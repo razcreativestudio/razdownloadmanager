@@ -235,3 +235,252 @@
         padding: 24px 20px;
     }
 }
+
+/* ==========================================================================
+   6. MODAL DONASI QRIS (RAZ CREATIVE STUDIO)
+   ========================================================================== */
+.raz-qris-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 5, 5, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+    overflow-y: auto;
+}
+
+.raz-qris-overlay.raz-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.raz-qris-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(145deg, rgba(26, 26, 30, 0.98) 0%, rgba(12, 12, 14, 0.99) 100%);
+    border: 1px solid rgba(212, 168, 83, 0.42);
+    border-radius: 22px;
+    padding: 26px 24px 24px;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.75), 0 0 36px rgba(212, 168, 83, 0.16);
+    color: #f3f4f6;
+    text-align: center;
+    transform: scale(0.93) translateY(16px);
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    margin: auto;
+}
+
+.raz-qris-overlay.raz-active .raz-qris-card {
+    transform: scale(1) translateY(0);
+}
+
+.raz-qris-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #d1d5db;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.raz-qris-close:hover {
+    background: rgba(212, 168, 83, 0.2);
+    border-color: #D4A853;
+    color: #ffffff;
+}
+
+.raz-qris-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(212, 168, 83, 0.14);
+    border: 1px solid rgba(212, 168, 83, 0.35);
+    color: #f0c975;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.raz-qris-title {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: #ffffff;
+}
+
+.raz-qris-subtitle {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #9ca3af;
+    margin: 0 0 16px;
+}
+
+.raz-qris-frame {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 10px;
+    border: 2px solid rgba(212, 168, 83, 0.55);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    margin: 0 auto 14px;
+    max-width: 280px;
+}
+
+.raz-qris-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.raz-qris-nmid {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    margin-bottom: 18px;
+    letter-spacing: 0.2px;
+}
+
+.raz-qris-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.raz-qris-btn {
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.raz-qris-btn-download {
+    background: linear-gradient(135deg, #D4A853 0%, #B38632 100%);
+    color: #111111;
+    box-shadow: 0 4px 14px rgba(212, 168, 83, 0.35);
+}
+
+.raz-qris-btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 168, 83, 0.5);
+}
+
+.raz-qris-btn-share {
+    background: rgba(255, 255, 255, 0.08);
+    color: #f3f4f6;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.raz-qris-btn-share:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(212, 168, 83, 0.5);
+}
+
+.raz-qris-share-bar {
+    display: none;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.raz-qris-share-bar.raz-visible {
+    display: flex;
+}
+
+.raz-qris-share-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e5e7eb;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.raz-qris-share-chip:hover {
+    background: rgba(212, 168, 83, 0.16);
+    border-color: #D4A853;
+    color: #ffffff;
+}
+
+[data-theme="light"] .raz-qris-card {
+    background: #ffffff;
+    color: #111827;
+    box-shadow: 0 24px 55px rgba(15, 23, 42, 0.22);
+}
+
+[data-theme="light"] .raz-qris-title {
+    color: #111827;
+}
+
+[data-theme="light"] .raz-qris-subtitle {
+    color: #4b5563;
+}
+
+[data-theme="light"] .raz-qris-nmid {
+    color: #475569;
+}
+
+[data-theme="light"] .raz-qris-close {
+    background: #f3f4f6;
+    border-color: #e5e7eb;
+    color: #374151;
+}
+
+[data-theme="light"] .raz-qris-btn-share,
+[data-theme="light"] .raz-qris-share-chip {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    color: #1f2937;
+}
+
+[data-theme="light"] .raz-qris-share-bar {
+    border-top-color: #e5e7eb;
+}
+
+@media (max-width: 480px) {
+    .raz-qris-card {
+        padding: 22px 18px 20px;
+    }
+    .raz-qris-actions {
+        grid-template-columns: 1fr;
+    }
+    .raz-qris-frame {
+        max-width: 240px;
+    }
+}

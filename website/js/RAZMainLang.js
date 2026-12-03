@@ -29,6 +29,7 @@ const RAZMainLang = {
             'nav-download': 'Donlot Installer',
             'nav-faq': 'FAQ',
             'nav-docs': 'Dokumentasi',
+            'nav-donate': 'Donasi',
             'nav-btn-download': 'Download Gratis',
 
             // Hero Section
@@ -38,6 +39,7 @@ const RAZMainLang = {
             'hero-subtitle': 'Download manager modern berbasis Rust dengan arsitektur multi-thread hingga 64 jalur simultan. Gak ada lagi drama pop-up lisensi bajakan atau trial expired. Terintegrasi BitTorrent, video sniffer, dan AI Assistant.',
             'hero-btn-download': 'Donlot Installer (v1.0.1)',
             'hero-btn-benchmark': 'Lihat Benchmark vs IDM',
+            'hero-btn-donate': 'Donasi QRIS',
             'hero-meta': 'Windows 10/11 (64-bit) • 100% Open Source • Terverifikasi Bebas Virus/Malware',
 
             // Speed Metric Bar
@@ -270,6 +272,7 @@ const RAZMainLang = {
             'nav-download': 'Download Installer',
             'nav-faq': 'FAQ',
             'nav-docs': 'Documentation',
+            'nav-donate': 'Donate',
             'nav-btn-download': 'Free Download',
 
             // Hero Section
@@ -279,6 +282,7 @@ const RAZMainLang = {
             'hero-subtitle': 'A modern open-source download manager built from scratch in Rust with up to 64 parallel threads. No more fake serial key pop-ups or expired trials. Built-in BitTorrent, video sniffer, and AI Assistant.',
             'hero-btn-download': 'Download Installer (v1.0.1)',
             'hero-btn-benchmark': 'View Benchmark vs IDM',
+            'hero-btn-donate': 'Donate (QRIS)',
             'hero-meta': 'Windows 10/11 (64-bit) • 100% Open Source • Verified Virus & Malware Free',
 
             // Speed Metric Bar

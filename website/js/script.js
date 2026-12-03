@@ -34,6 +34,7 @@
         initChecksumClipboard();
         initStickyHeader();
         initLatestReleaseSync();
+        initQrisDonationModal();
     });
 
     /**
@@ -702,6 +703,247 @@
             // Jika offline atau kena rate-limit GitHub, fallback ke link statis yang sudah ada
             console.debug('Info: Menggunakan link rilis statis bawaan website:', err.message);
         });
+    }
+
+    /**
+     * Inisialisasi Modal Donasi QRIS (RAZ Creative Studio)
+     * Menampilkan QRIS saat tombol Donasi diklik, mendukung Unduh QRIS & Bagikan.
+     */
+    function initQrisDonationModal() {
+        const DONATE_URL = 'https://dm.it-raz.com/#donasi';
+        const isSubDir = /\/(faq|help|id)\//.test(window.location.pathname);
+        const qrisAssetSrc = isSubDir ? '../assets/RAZQRISDonasi.jpg' : 'assets/RAZQRISDonasi.jpg';
+
+        let overlay = null;
+
+        function getCopy() {
+            const lang = localStorage.getItem('raz_site_lang') || 'id';
+            if (lang === 'en') {
+                return {
+                    badge: 'Support Open-Source Development',
+                    title: 'Donate via QRIS',
+                    subtitle: 'Scan this QRIS code using any Indonesian e-wallet or mobile banking app (GoPay, OVO, DANA, ShopeePay, BCA, Mandiri, BRI, etc.).',
+                    nmid: 'RAZ Creative Studio • NMID: ID1026652515978',
+                    downloadBtn: 'Download QRIS',
+                    shareBtn: 'Share',
+                    copyLink: 'Copy Link',
+                    whatsapp: 'WhatsApp',
+                    telegram: 'Telegram',
+                    downloadSuccess: 'QRIS image downloaded!',
+                    downloadError: 'Failed to download QRIS, opening image in new tab.',
+                    shareTitle: 'Donate to RAZ Download Manager (QRIS)',
+                    shareText: 'Support RAZ Download Manager open-source development via QRIS RAZ Creative Studio!',
+                    shareCopied: 'Donation link copied to clipboard!'
+                };
+            }
+            return {
+                badge: 'Dukung Pengembangan Open-Source',
+                title: 'Donasi via QRIS',
+                subtitle: 'Scan QRIS ini pake aplikasi e-wallet atau mobile banking favorit lo (GoPay, OVO, DANA, ShopeePay, LinkAja, BCA, Mandiri, BRI, dll).',
+                nmid: 'RAZ Creative Studio • NMID: ID1026652515978',
+                downloadBtn: 'Unduh QRIS',
+                shareBtn: 'Bagikan',
+                copyLink: 'Salin Link',
+                whatsapp: 'WhatsApp',
+                telegram: 'Telegram',
+                downloadSuccess: 'Gambar QRIS berhasil diunduh!',
+                downloadError: 'Gagal mengunduh langsung, membuka gambar QRIS di tab baru.',
+                shareTitle: 'Donasi RAZ Download Manager (QRIS)',
+                shareText: 'Yuk dukung pengembangan RAZ Download Manager (Open-Source) lewat QRIS RAZ Creative Studio!',
+                shareCopied: 'Link donasi berhasil disalin ke clipboard!'
+            };
+        }
+
+        function ensureModal() {
+            if (overlay) {
+                const copy = getCopy();
+                overlay.querySelector('[data-qris="badge"]').textContent = copy.badge;
+                overlay.querySelector('[data-qris="title"]').textContent = copy.title;
+                overlay.querySelector('[data-qris="subtitle"]').textContent = copy.subtitle;
+                overlay.querySelector('[data-qris="nmid"]').textContent = copy.nmid;
+                overlay.querySelector('[data-qris="download-text"]').textContent = copy.downloadBtn;
+                overlay.querySelector('[data-qris="share-text"]').textContent = copy.shareBtn;
+                overlay.querySelector('[data-qris="copy-text"]').textContent = copy.copyLink;
+                return overlay;
+            }
+
+            const copy = getCopy();
+            overlay = document.createElement('div');
+            overlay.id = 'raz-qris-modal';
+            overlay.className = 'raz-qris-overlay';
+            overlay.setAttribute('role', 'dialog');
+            overlay.setAttribute('aria-modal', 'true');
+            overlay.setAttribute('aria-labelledby', 'razQrisTitle');
+
+            const waUrl = `https://wa.me/?text=${encodeURIComponent(copy.shareText + ' ' + DONATE_URL)}`;
+            const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(DONATE_URL)}&text=${encodeURIComponent(copy.shareText)}`;
+
+            overlay.innerHTML = `
+                <div class="raz-qris-card">
+                    <button type="button" class="raz-qris-close" id="razQrisClose" aria-label="Tutup">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="raz-qris-badge">
+                        <i class="fas fa-heart" style="color:#f43f5e;"></i>
+                        <span data-qris="badge">${copy.badge}</span>
+                    </div>
+                    <h3 class="raz-qris-title" id="razQrisTitle" data-qris="title">${copy.title}</h3>
+                    <p class="raz-qris-subtitle" data-qris="subtitle">${copy.subtitle}</p>
+                    <div class="raz-qris-frame">
+                        <img src="${qrisAssetSrc}" alt="QRIS Donasi RAZ Creative Studio" loading="lazy">
+                    </div>
+                    <div class="raz-qris-nmid" data-qris="nmid">${copy.nmid}</div>
+                    <div class="raz-qris-actions">
+                        <button type="button" class="raz-qris-btn raz-qris-btn-download" id="razQrisDownloadBtn">
+                            <i class="fas fa-download"></i>
+                            <span data-qris="download-text">${copy.downloadBtn}</span>
+                        </button>
+                        <button type="button" class="raz-qris-btn raz-qris-btn-share" id="razQrisShareBtn">
+                            <i class="fas fa-share-alt"></i>
+                            <span data-qris="share-text">${copy.shareBtn}</span>
+                        </button>
+                    </div>
+                    <div class="raz-qris-share-bar" id="razQrisShareBar">
+                        <button type="button" class="raz-qris-share-chip" id="razQrisCopyLinkBtn">
+                            <i class="fas fa-link"></i>
+                            <span data-qris="copy-text">${copy.copyLink}</span>
+                        </button>
+                        <a href="${waUrl}" target="_blank" rel="noopener" class="raz-qris-share-chip">
+                            <i class="fab fa-whatsapp" style="color:#22c55e;"></i>
+                            <span>${copy.whatsapp}</span>
+                        </a>
+                        <a href="${tgUrl}" target="_blank" rel="noopener" class="raz-qris-share-chip">
+                            <i class="fab fa-telegram-plane" style="color:#38bdf8;"></i>
+                            <span>${copy.telegram}</span>
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(overlay);
+
+            const close = () => {
+                overlay.classList.remove('raz-active');
+                document.body.style.overflow = '';
+            };
+
+            overlay.querySelector('#razQrisClose').addEventListener('click', close);
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) close();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && overlay.classList.contains('raz-active')) {
+                    close();
+                }
+            });
+
+            // Unduh gambar QRIS sebagai file JPG
+            overlay.querySelector('#razQrisDownloadBtn').addEventListener('click', async () => {
+                const c = getCopy();
+                try {
+                    const res = await fetch(qrisAssetSrc);
+                    if (!res.ok) throw new Error('Fetch failed');
+                    const blob = await res.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = 'QRIS-RAZ-Creative-Studio.jpg';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+                    if (typeof RAZModal !== 'undefined') RAZModal.toast(c.downloadSuccess, 'success', 2600);
+                } catch (err) {
+                    const a = document.createElement('a');
+                    a.href = qrisAssetSrc;
+                    a.download = 'QRIS-RAZ-Creative-Studio.jpg';
+                    a.target = '_blank';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    if (typeof RAZModal !== 'undefined') RAZModal.toast(c.downloadSuccess, 'success', 2600);
+                }
+            });
+
+            // Bagikan QRIS (Web Share API + fallback salin link & sosial media)
+            overlay.querySelector('#razQrisShareBtn').addEventListener('click', async () => {
+                const c = getCopy();
+                const shareBar = overlay.querySelector('#razQrisShareBar');
+                shareBar.classList.toggle('raz-visible');
+
+                if (navigator.share) {
+                    try {
+                        let shareData = {
+                            title: c.shareTitle,
+                            text: c.shareText,
+                            url: DONATE_URL
+                        };
+                        if (navigator.canShare) {
+                            const res = await fetch(qrisAssetSrc);
+                            if (res.ok) {
+                                const blob = await res.blob();
+                                const file = new File([blob], 'QRIS-RAZ-Creative-Studio.jpg', { type: 'image/jpeg' });
+                                if (navigator.canShare({ files: [file] })) {
+                                    shareData = {
+                                        title: c.shareTitle,
+                                        text: c.shareText,
+                                        url: DONATE_URL,
+                                        files: [file]
+                                    };
+                                }
+                            }
+                        }
+                        await navigator.share(shareData);
+                        return;
+                    } catch (err) {
+                        if (err && err.name === 'AbortError') return;
+                    }
+                }
+            });
+
+            // Salin link donasi ke clipboard
+            overlay.querySelector('#razQrisCopyLinkBtn').addEventListener('click', async () => {
+                const c = getCopy();
+                try {
+                    await navigator.clipboard.writeText(DONATE_URL);
+                } catch (err) {
+                    const input = document.createElement('input');
+                    input.value = DONATE_URL;
+                    document.body.appendChild(input);
+                    input.select();
+                    document.execCommand('copy');
+                    input.remove();
+                }
+                if (typeof RAZModal !== 'undefined') RAZModal.toast(c.shareCopied, 'success', 2500);
+            });
+
+            return overlay;
+        }
+
+        function openQrisModal() {
+            const modal = ensureModal();
+            modal.classList.add('raz-active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Delegasi klik untuk semua tombol / link donasi di halaman
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('.raz-donate-trigger, a[href="#donasi"]');
+            if (!trigger) return;
+            e.preventDefault();
+            const navList = document.getElementById('nav-list');
+            const toggleBtn = document.getElementById('nav-toggle-btn');
+            if (navList && navList.classList.contains('active')) {
+                navList.classList.remove('active');
+                if (toggleBtn) toggleBtn.classList.remove('active');
+            }
+            openQrisModal();
+        });
+
+        // Auto-buka jika URL mengarah langsung ke #donasi atau ?donate=1
+        if (window.location.hash === '#donasi' || new URLSearchParams(window.location.search).get('donate') === '1') {
+            setTimeout(openQrisModal, 450);
+        }
     }
 
 })();

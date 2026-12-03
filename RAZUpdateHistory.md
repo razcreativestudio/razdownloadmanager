@@ -3,6 +3,29 @@ Dokumentasi riwayat pembaruan dan perubahan harian proyek RAZ Download Manager.
 
 ---
 
+## [2026-12-03] — Fitur Donasi QRIS RAZ Creative Studio (Modal Interaktif, Unduh & Bagikan)
+*Waktu: 03 Desember 2026 09:55 WIB*
+
+### Aktivitas & Pembaruan:
+1. **Aset QRIS Resmi (`website/assets/RAZQRISDonasi.jpg`)**:
+   - Menambahkan gambar QRIS resmi **RAZ Creative Studio** (`NMID: ID1026652515978`) ke direktori aset website.
+   - Seluruh berkas asli yang diubah dicadangkan terlebih dahulu ke folder `backup/qris_donation_20261203/`.
+
+2. **Modal Donasi QRIS (`website/css/RAZModal.css` & `website/js/script.js`)**:
+   - Membuat dialog modal kustom `#raz-qris-modal` dengan gaya Obsidian Glassmorphism & aksen emas (mendukung tema Dark & Light serta bilingual ID/EN).
+   - Dilengkapi tombol **Unduh QRIS** untuk mengunduh file `QRIS-RAZ-Creative-Studio.jpg` secara langsung beserta notifikasi toast sukses.
+   - Dilengkapi tombol **Bagikan** yang mendukung **Web Share API** (termasuk berbagi gambar QRIS di perangkat yang mendukung) serta bar **Bagikan Cepat** (`Salin Link`, `WhatsApp`, dan `Telegram`).
+   - Mendukung pembukaan otomatis modal melalui URL `https://dm.it-raz.com/#donasi` atau `?donate=1`.
+
+3. **Integrasi Tombol Donasi di Seluruh Halaman Website**:
+   - Menambahkan tombol/menu **Donasi** (`.raz-donate-trigger`) pada navbar di seluruh halaman (`index.html`, `download.html`, `benchmark.html`, `idm-alternative.html`, `faq.html`, `faq/index.html`, `help.html`, `help/index.html`, `license.html`, `privacy.html`, `security.html`, `terms.html`), tombol **Donasi QRIS** di Hero Section, serta link **Donasi via QRIS** di Footer.
+   - Menambahkan terjemahan bilingual (`nav-donate`, `hero-btn-donate`) di `website/js/RAZMainLang.js`.
+
+4. **Verifikasi Browser**:
+   - Pengujian end-to-end di `http://localhost:8765/index.html` membuktikan modal QRIS tampil presisi tanpa overlap, gambar QRIS termuat sempurna, tombol **Bagikan** menampilkan opsi Salin Link/WhatsApp/Telegram, dan tombol **Unduh QRIS** berhasil mengunduh file `QRIS-RAZ-Creative-Studio.jpg` dengan 0 console error.
+
+---
+
 ## [2026-11-26] — Pemurnian Glosarium Bahasa Indo Oke (id-oke), Standardisasi Status Error, dan Penyelarasan UI/Website/Docs
 *Waktu: 26 November 2026 11:00 WIB*
 
